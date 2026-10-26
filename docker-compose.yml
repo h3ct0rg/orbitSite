@@ -1,0 +1,43 @@
+# Orby Technologic · landing (https://orbit.thesender.net)
+# TLS lo termina el proxy inverso del servidor (Caddy/nginx/Traefik); ver README → Docker.
+services:
+  web:
+    build: .
+    image: orby-landing:latest
+    env_file: .env
+    environment:
+      NODE_ENV: production
+      HOST: 0.0.0.0
+      PORT: "3000" # puerto interno fijo; el externo es HOST_PORT
+      # Confía solo en el proxy del host / red Docker; IPs públicas nunca pueden falsificar X-Forwarded-For.
+      TRUST_PROXY: ${TRUST_PROXY:-loopback, uniquelocal}
+    ports:
+      # Por defecto solo accesible desde el propio servidor (el proxy inverso). D14.
+      - "${HOST_BIND:-127.0.0.1}:${HOST_PORT:-3000}:3000"
+    restart: unless-stopped
+    init: true
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+    # Traefik (opcional): descomenta, quita "ports" y une el servicio a la red de Traefik.
+    # labels:
+    #   - traefik.enable=true
+    #   - traefik.http.routers.orby.rule=Host(`orbit.thesender.net`)
+    #   - traefik.http.routers.orby.entrypoints=websecure
+    #   - traefik.http.routers.orby.tls.certresolver=letsencrypt
+    #   - traefik.http.services.orby.loadbalancer.server.port=3000
+    # networks:
+    #   - traefik
+
+# networks:
+#   traefik:
+#     external: true

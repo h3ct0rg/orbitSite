@@ -1,0 +1,21 @@
+# Secretos y entorno local
+.env
+.env.*
+!.env.example
+
+# Dependencias y artefactos locales (se instalan en la imagen con npm ci)
+node_modules
+npm-debug.log*
+
+# No necesarios en producción
+test
+assets
+README.md
+*.md
+.git
+.gitignore
+.dockerignore
+Dockerfile
+docker-compose*.yml
+.vscode
+.idea
