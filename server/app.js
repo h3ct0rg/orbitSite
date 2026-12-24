@@ -1,15 +1,24 @@
+import { readdirSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import express from 'express';
 import helmet from 'helmet';
 import { validateContact } from '../public/assets/js/validation.js';
-import { buildContactMail, escapeHtml } from './mailer.js';
-import { createRateLimiter } from './rate-limit.js';
+import { adminHeaders, createAdminRouter } from './admin.js';
+import { createAnalytics, normalizePath, retentionDays } from './analytics.js';
+import { adminDisabledReason, createAuth } from './auth.js';
+import { createContactStore } from './contacts.js';
+import { openDatabase } from './db.js';
+import { escapeHtml } from './mailer.js';
+import { createMetrics } from './metrics.js';
+import { createNotifier } from './notifier.js';
+import { clientIp, createRateLimiter } from './rate-limit.js';
 import { applyTrustProxy } from './trust-proxy.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 export const PUBLIC_DIR = path.resolve(__dirname, '..', 'public');
 const BODY_LIMIT = '16kb';
+const EVENT_LIMIT = '4kb';
 
 const log = {
   info: (event, meta = {}) => console.info(`[contact] ${event}`, meta),
@@ -33,11 +42,21 @@ function wantsHtml(req) {
  * @param {object} opts
  * @param {{ sendMail: Function }} opts.transport  transporte nodemailer (o un doble en pruebas)
  * @param {object} [opts.env]                    variables de entorno
- * @param {object} [opts.rateLimit]              { windowMs, max }
+ * @param {import('node:sqlite').DatabaseSync|null} [opts.db]  base de datos abierta; sin indicarla se usa una
+ *   en memoria (pruebas) y con `null` la web funciona en modo degradado: el formulario solo envía correo
+ * @param {object} [opts.rateLimit]              { windowMs, max } del formulario
  */
-export function createApp({ transport, env = process.env, rateLimit = {} } = {}) {
+export function createApp({ transport, env = process.env, db = openDatabase(':memory:'), rateLimit = {} } = {}) {
+  const contacts = db && createContactStore(db);
+  const notifier = createNotifier({ transport, db, contacts, env, log });
+  const retention = retentionDays(env);
+  const paths = readdirSync(PUBLIC_DIR).filter((f) => f.endsWith('.html')).map((f) => normalizePath(`/${f}`));
+  const analytics = db && createAnalytics({ db, paths, retention });
+
   const app = express();
   app.disable('x-powered-by');
+  app.locals.notifier = notifier;
+  app.locals.analytics = analytics;
   applyTrustProxy(app, env.TRUST_PROXY);
 
   app.use(
@@ -104,35 +123,78 @@ export function createApp({ transport, env = process.env, rateLimit = {} } = {})
         return res.status(400).json({ ok: false, error: 'validation', errors: result.errors });
       }
 
+      // Primero se guarda; el correo sale en segundo plano y no hace esperar al visitante.
+      const receivedAt = new Date();
+      let id = null;
       try {
-        await transport.sendMail(buildContactMail(result.data, env));
-        log.info('sent', { tipo: result.data.tipo });
-        if (html) {
-          return res
-            .status(200)
-            .send(htmlPage('¡Gracias! Recibimos tu consulta', '<p>Te escribiremos al correo que indicaste para coordinar el siguiente paso.</p>'));
-        }
-        return res.status(200).json({ ok: true });
+        if (contacts) id = contacts.save(result.data, receivedAt.getTime());
       } catch (err) {
-        // Sin datos personales: solo códigos técnicos.
-        log.error('send_failed', { code: err?.code, responseCode: err?.responseCode });
-        if (html) {
-          return res
-            .status(502)
-            .send(htmlPage('No pudimos enviar tu consulta', '<p>Puede ser un problema de conexión o del servicio. Inténtalo de nuevo en unos minutos.</p>'));
-        }
-        return res.status(502).json({ ok: false, error: 'send_failed' });
+        log.error('save_failed', { code: err?.code, errcode: err?.errcode });
       }
+      if (id !== null) {
+        log.info('saved', { id, tipo: result.data.tipo });
+        notifier.notify(id, result.data, receivedAt);
+      } else {
+        // Sin base de datos, el correo es la única copia: hay que confirmar que sale.
+        try {
+          await notifier.send(result.data, receivedAt);
+          log.info('sent_without_db', { tipo: result.data.tipo });
+        } catch (err) {
+          // Sin datos personales: solo códigos técnicos.
+          log.error('send_failed', { code: err?.code, responseCode: err?.responseCode });
+          return html
+            ? res.status(502).send(htmlPage('No pudimos enviar tu consulta', '<p>Puede ser un problema de conexión o del servicio. Inténtalo de nuevo en unos minutos.</p>'))
+            : res.status(502).json({ ok: false, error: 'send_failed' });
+        }
+      }
+      return html
+        ? res.status(200).send(htmlPage('¡Gracias! Recibimos tu consulta', '<p>Te escribiremos al correo que indicaste para coordinar el siguiente paso.</p>'))
+        : res.status(200).json({ ok: true });
+    },
+  );
+
+  // Estadística propia. Se lee como texto porque sendBeacon no permite elegir siempre el Content-Type.
+  app.post(
+    '/api/evento',
+    createRateLimiter({ windowMs: 60_000, max: 240 }),
+    express.text({ limit: EVENT_LIMIT, type: ['application/json', 'text/plain'] }),
+    (req, res) => {
+      let payload = null;
+      try { payload = JSON.parse(req.body); } catch { /* se responde 400 abajo */ }
+      if (payload === null) return res.status(400).json({ ok: false, error: 'bad_request' });
+      const crossSite = req.get('sec-fetch-site') === 'cross-site';
+      if (analytics && !crossSite) {
+        try {
+          const ok = analytics.record(payload, { ip: clientIp(req), ua: req.get('user-agent'), host: req.hostname });
+          if (!ok) return res.status(400).json({ ok: false, error: 'bad_request' });
+        } catch (err) {
+          log.error('analytics_failed', { code: err?.code, errcode: err?.errcode });
+        }
+      }
+      return res.status(204).end();
     },
   );
 
   // Healthcheck para Docker / proxy: sin estado, sin dependencias externas.
   app.get('/healthz', (req, res) => res.set('Cache-Control', 'no-store').json({ ok: true }));
 
-  app.all('/api/contact', (req, res) => res.status(405).set('Allow', 'POST').json({ ok: false, error: 'method_not_allowed' }));
+  app.all(['/api/contact', '/api/evento'], (req, res) => res.status(405).set('Allow', 'POST').json({ ok: false, error: 'method_not_allowed' }));
   app.use('/api', (req, res) => res.status(404).json({ ok: false, error: 'not_found' }));
 
-  // Solo se sirve public/: .env, server/, package.json y node_modules quedan fuera.
+  // Panel privado. Sin credenciales válidas no se monta: /admin responde el mismo 404 que cualquier otra ruta.
+  const disabled = adminDisabledReason(env);
+  if (disabled) {
+    app.locals.adminDisabled = disabled;
+  } else if (!db) {
+    app.use('/admin', adminHeaders, (req, res) =>
+      res.status(503).send(htmlPage('Panel no disponible', '<p>No se pudo abrir la base de datos. Revisa los registros del servidor.</p>')));
+  } else {
+    const auth = createAuth({ db, env });
+    app.locals.auth = auth;
+    app.use('/admin', adminHeaders, createAdminRouter({ auth, contacts, notifier, dashboard: createMetrics(db), retention }));
+  }
+
+  // Solo se sirve public/: .env, data/, admin/, server/, package.json y node_modules quedan fuera.
   app.use(express.static(PUBLIC_DIR, { dotfiles: 'ignore', index: 'index.html', extensions: ['html'], maxAge: '1h' }));
 
   app.use((req, res) => {
@@ -151,6 +213,7 @@ export function createApp({ transport, env = process.env, rateLimit = {} } = {})
         ? res.status(413).send(htmlPage('Consulta demasiado larga', '<p>Acorta el mensaje e inténtalo de nuevo.</p>'))
         : res.status(413).json({ ok: false, error: 'payload_too_large' });
     }
+    if (err?.code === 'EBUSY') return res.status(503).json({ ok: false, error: 'busy' });
     if (err?.type === 'entity.parse.failed' || err?.status === 400) return res.status(400).json({ ok: false, error: 'bad_request' });
     log.error('unhandled', { code: err?.code, type: err?.type });
     return res.status(500).json({ ok: false, error: 'server_error' });

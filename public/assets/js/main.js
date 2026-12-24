@@ -11,11 +11,10 @@ const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 const desktop = window.matchMedia('(min-width: 1024px)');
 const hasIO = 'IntersectionObserver' in window;
 
-/* ---------- Analítica opcional (nunca contenido de campos) ---------- */
+/* ---------- Analítica (nunca contenido de campos): la recoge analytics.js ---------- */
 function track(event, props = {}) {
-  if (!config.analytics?.enabled) return;
   try {
-    (window.dataLayer = window.dataLayer || []).push({ event, ...props });
+    document.dispatchEvent(new CustomEvent('orby:track', { detail: { event, ...props } }));
   } catch { /* noop */ }
 }
 

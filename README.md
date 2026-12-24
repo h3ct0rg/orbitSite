@@ -1,6 +1,6 @@
 # Orby Technologic · Landing
 
-Landing de una sola página (HTML + CSS + JS vanilla) servida por Node + Express, con un endpoint `POST /api/contact` que envía las consultas del formulario por SMTP (nodemailer). La mascota **Orbit** está dibujada como SVG inline.
+Landing de una sola página (HTML + CSS + JS vanilla) servida por Node + Express. Las consultas del formulario se guardan en un SQLite local y se avisan por correo (nodemailer); la estadística de tráfico es propia y anónima, y todo se ve en un panel privado en `/admin`. La mascota **Orbit** está dibujada como SVG inline.
 
 ## Estructura
 
@@ -10,7 +10,8 @@ public/                  ← lo único que se sirve al navegador
   privacidad.html        aviso de privacidad
   assets/css/styles.css  estilos (tokens de diseño en :root)
   assets/js/main.js      navegación, reveal, marquesina, parallax del hero, formulario
-  assets/js/config.js    canales de contacto opcionales y analítica
+  assets/js/config.js    canales de contacto opcionales y estadística (activar/desactivar)
+  assets/js/analytics.js estadística anónima del visitante → POST /api/evento
   assets/js/validation.js reglas de validación (compartidas con el servidor)
   assets/img/            favicon.svg, og-image.jpg (1200×630), logo-512.png, apple-touch-icon.png
   assets/img/proyectos/  capturas reales (webp) de las plataformas del portafolio
@@ -18,20 +19,29 @@ public/                  ← lo único que se sirve al navegador
   robots.txt, sitemap.xml SEO (ver SEO.md)
 server/
   index.js               arranque (lee .env)
-  app.js                 Express: cabeceras de seguridad, estáticos, /api/contact
+  app.js                 Express: cabeceras de seguridad, estáticos, /api/contact, /api/evento
+  db.js                  SQLite (`node:sqlite`): apertura, esquema versionado
+  contacts.js            consultas: guardado, listado, CSV
+  notifier.js            avisos por correo en segundo plano y destinatarios
+  analytics.js           registro anónimo de tráfico, retención
+  metrics.js             cálculos del dashboard
+  admin.js, auth.js      panel: rutas, sesiones, contraseña, anti-CSRF
+  time.js                días y horas en hora de Bolivia
   mailer.js              transporte SMTP y composición del correo
   rate-limit.js          límite de peticiones por IP en memoria
   trust-proxy.js         resolución segura de TRUST_PROXY (IP real tras proxy)
+admin/                   interfaz del panel (fuera de public/; solo se sirve bajo /admin)
+data/orby.db             base de datos local (se crea sola; no se sube ni se sirve)
 Dockerfile, docker-compose.yml, .dockerignore   despliegue en contenedor
 test/                    pruebas con node:test (sin enviar correos reales)
 assets/img/orbit-reference.png  referencia original de la mascota (no se sirve)
 ```
 
-`.env`, `server/`, `package.json` y `node_modules/` **no** se sirven: Express solo expone `public/`.
+`.env`, `data/`, `server/`, `package.json` y `node_modules/` **no** se sirven: Express solo expone `public/` y, con sesión iniciada, los archivos del panel.
 
 ## Requisitos
 
-- Node.js 20 o superior (probado con Node 24).
+- Node.js 22.13 o superior (probado con Node 24): incluye SQLite, no hay que instalar ningún motor de base de datos.
 - Una cuenta SMTP (p. ej. Gmail con contraseña de aplicación, puerto 465 SSL).
 
 ## Configuración
@@ -44,11 +54,16 @@ assets/img/orbit-reference.png  referencia original de la mascota (no se sirve)
 | `PORT` | Puerto HTTP (por defecto 3000). |
 | `SMTP_HOST` | Servidor SMTP, p. ej. `smtp.gmail.com`. |
 | `SMTP_PORT` | Puerto SMTP, p. ej. `465`. |
-| `SMTP_SECURE` | `true` para SSL/TLS directo (465); `false` para STARTTLS (587). |
+| `SMTP_SECURE` | `true` para SSL/TLS directo (465); `false` para STARTTLS (587), que entonces es obligatorio. |
+| `SMTP_FALLBACK_PORT` | Opcional. Puerto de reserva si el principal no conecta (p. ej. `465`). No se usa si el servidor rechaza la clave ni si el mensaje ya se empezó a transmitir. |
 | `SMTP_USER` | Usuario SMTP; también es el remitente del correo. |
 | `SMTP_PASS` | Contraseña (o contraseña de aplicación). |
 | `MAIL_FROM_NAME` | Nombre visible del remitente, p. ej. `Orby Technologic`. |
-| `CONTACT_TO` | Correo que recibe las consultas. Si está vacío se usa `SMTP_USER`. |
+| `CONTACT_TO` | Correo que recibe las consultas mientras no se elija otro en el panel → Ajustes. Si está vacío se usa `SMTP_USER`. |
+| `ADMIN_USER` | Correo con el que se entra a `/admin`. |
+| `ADMIN_PASSWORD` | Contraseña **inicial** del panel (mínimo 8 caracteres). Sin usuario o contraseña válidos, `/admin` responde 404. |
+| `DB_PATH` | Archivo SQLite. Por defecto `data/orby.db`. |
+| `ANALYTICS_RETENTION_DAYS` | Días que se conserva el tráfico (730 por defecto). Las consultas no caducan. |
 | `TRUST_PROXY` | Proxies de confianza para leer la IP real (`X-Forwarded-For`) y aplicar el rate-limit por visitante. Vacío = `loopback` (proxy en el mismo host). Admite número de saltos (`1`–`10`), nombres/IP/CIDR (`loopback, uniquelocal`, `10.0.0.2`) o `false`. `true`/`*` se rechazan (permitirían falsificar la IP) y se usa `loopback`. |
 | `NODE_ENV` | `production` en servidor. |
 | `HOST_PORT` / `HOST_BIND` | Solo Docker Compose: puerto y dirección del host donde se publica el contenedor (por defecto `127.0.0.1:3000`). |
@@ -69,6 +84,20 @@ npm start            # http://localhost:3000 (o el PORT de .env)
 
 El servidor no arranca si faltan `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER` o `SMTP_PASS`.
 
+## Panel privado (`/admin`)
+
+No se enlaza desde ninguna parte ni aparece en buscadores: se entra escribiendo `https://tu-dominio/admin`.
+
+- **Resumen**: visitas, visitantes, tiempo, consultas, secciones y proyectos más vistos, procedencia, dispositivos, horarios, embudo y campañas. "Visitantes" cuenta a cada persona una vez **por día**: no se la reconoce entre días.
+- **Consultas**: búsqueda, estados, respuesta por correo, reenvío de avisos fallidos y descarga CSV (separado por `;`, para Excel en español).
+- **Ajustes**: a qué correos llegan los avisos, correo de prueba, cambio de contraseña y "No contar mis visitas en este navegador".
+
+**Contraseña.** `ADMIN_PASSWORD` es solo la inicial. Al cambiarla en el panel se guarda su hash `scrypt` en la base de datos y pasa a mandar esa. **Si la olvidas**: pon en `.env` una `ADMIN_PASSWORD` distinta de la que había y reinicia (`docker compose up -d`); vuelve a valer la del entorno y se cierran todas las sesiones. Las sesiones duran 12 horas; tras 5 intentos fallidos hay que esperar 15 minutos.
+
+**Campañas.** Comparte enlaces con etiquetas para medirlos: `https://tu-dominio/?utm_source=facebook&utm_medium=anuncio&utm_campaign=navidad`.
+
+**Privacidad de la estadística.** Sin cookies ni terceros. La IP y el navegador solo se usan en memoria para calcular un hash con una sal aleatoria que se borra cada día; nunca se guardan. Para desactivarla: `analytics.enabled: false` en `config.js`.
+
 ## API
 
 `POST /api/contact` — JSON (o `application/x-www-form-urlencoded` para el envío sin JavaScript, que responde con una página HTML simple).
@@ -77,15 +106,17 @@ Campos: `nombre`, `email`, `empresa?`, `tipo`, `presupuesto?`, `plazo?`, `mensaj
 
 | Respuesta | Caso |
 |---|---|
-| `200 {"ok":true}` | Enviado (o honeypot detectado: no se envía, pero no se revela). |
+| `200 {"ok":true}` | Consulta guardada; el correo sale en segundo plano y su resultado se ve en el panel (o honeypot detectado: no se guarda ni se envía, pero no se revela). |
 | `400 {"ok":false,"error":"validation","errors":{campo:mensaje}}` | Validación fallida (mismos textos que el cliente). |
 | `400 {"ok":false,"error":"bad_request"}` | JSON malformado. |
 | `413 {"ok":false,"error":"payload_too_large"}` | Body > 16 KB. |
 | `415` | Content-Type no soportado. |
 | `429 {"ok":false,"error":"rate_limited"}` | Más de 5 peticiones por IP en 15 minutos. |
-| `502 {"ok":false,"error":"send_failed"}` | Fallo del servidor SMTP. |
+| `502 {"ok":false,"error":"send_failed"}` | Fallaron la base de datos **y** el correo. |
 
-Seguridad: validación en servidor con listas blancas, sin CR/LF ni caracteres de control en campos que van a cabeceras, `replyTo` = correo validado del visitante, cuerpo HTML escapado, límite de body, honeypot, rate-limit en memoria, cabeceras con Helmet (CSP compatible con Google Fonts, sin scripts inline). Los logs registran solo eventos y códigos técnicos, nunca datos personales.
+`POST /api/evento` — estadística (la envía `analytics.js`). Responde `204`; máximo 4 KB y 240 peticiones por minuto e IP.
+
+Seguridad: validación en servidor con listas blancas, sin CR/LF ni caracteres de control en campos que van a cabeceras, `replyTo` = correo validado del visitante, cuerpo HTML escapado, límite de body, honeypot, rate-limit en memoria, cabeceras con Helmet (CSP `'self'`, sin scripts ni estilos inline). Los logs registran solo eventos y códigos técnicos, nunca datos personales.
 
 ## Pruebas
 
@@ -93,7 +124,7 @@ Seguridad: validación en servidor con listas blancas, sin CR/LF ni caracteres d
 npm test
 ```
 
-Ejecuta `node:test` sobre la validación, la composición del correo y el endpoint (con un transporte simulado: **no se envían correos**). Incluye casos de inyección de cabeceras, honeypot, 413, 429, fallo SMTP y que `/.env`, `/server/*` y `/package.json` devuelven 404.
+Ejecuta `node:test` sobre la validación, el correo, los endpoints, el panel, la contraseña y las métricas (con un transporte simulado y la base de datos en memoria: **no se envían correos ni se toca `data/`**). Incluye casos de inyección de cabeceras, honeypot, 413, 429, fallo SMTP y que `/.env`, `/server/*` y `/package.json` devuelven 404.
 
 Prueba manual rápida con el servidor en marcha:
 
@@ -120,8 +151,31 @@ Imagen `node:24-alpine` multi-stage, usuario no root, `npm ci --omit=dev`, `HEAL
    curl -I http://127.0.0.1:3000/        # 200
    docker compose logs -f web            # logs rotados: 3 × 10 MB
    ```
-4. Actualizar: `git pull && docker compose up -d --build`. Parar: `docker compose down`.
+4. Actualizar: `git pull && docker compose up -d --build`. Parar: `docker compose down`. **Nunca uses `docker compose down -v`**: borraría el volumen `orby-data` con las consultas y la estadística.
 5. Envía una consulta de prueba desde https://orby.thesender.net y confirma su llegada a `CONTACT_TO`.
+
+### Si el servidor ya tenía una versión anterior
+
+Añade a su `.env`: `ADMIN_USER` y `ADMIN_PASSWORD` (obligatorias para tener panel) y, si quieres, `SMTP_FALLBACK_PORT` y `ANALYTICS_RETENTION_DAYS`. `DB_PATH` lo fija el compose. El volumen `orby-data` se crea solo.
+
+### Copia de seguridad
+
+Todo está en un archivo, dentro del volumen `orby-data`. No lo copies directamente con el servidor en marcha (los últimos cambios están en archivos auxiliares); genera una copia consistente y sácala del contenedor:
+
+```bash
+docker compose exec web node -e "new (require('node:sqlite').DatabaseSync)('/app/data/orby.db').exec(\"VACUUM INTO '/app/data/copia.db'\")"
+docker cp orby-landing:/app/data/copia.db ./orby-$(date +%F).db
+docker compose exec web rm /app/data/copia.db
+```
+
+Contiene datos personales: guárdala en un lugar seguro. Para restaurar, con el servicio parado:
+
+```bash
+docker compose stop
+docker run --rm -v orby-data:/data -v "$PWD":/copia node:24-alpine sh -c \
+  "rm -f /data/orby.db-wal /data/orby.db-shm && cp /copia/orby-AAAA-MM-DD.db /data/orby.db && chown node:node /data/orby.db"
+docker compose start
+```
 
 ### Proxy inverso (TLS)
 
@@ -158,7 +212,7 @@ server { listen 80; server_name orby.thesender.net; return 301 https://$host$req
 
 ## Despliegue sin Docker
 
-1. Servidor con Node 20+ (VPS, Render, Railway, Fly.io…). Sube el código **sin** `.env` ni `node_modules`.
+1. Servidor con Node 22.13+ (VPS, Render, Railway, Fly.io…). Sube el código **sin** `.env` ni `node_modules`.
 2. `npm ci --omit=dev` (o `npm install --omit=dev`).
 3. Define las variables de entorno en el panel del proveedor o en un `.env` en el servidor.
 4. `npm start` (con un gestor de procesos como `pm2` o systemd en un VPS). Escucha en `0.0.0.0:${PORT}` (`HOST` lo cambia).

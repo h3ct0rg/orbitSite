@@ -3,6 +3,12 @@
 .env.*
 !.env.example
 
+# Base de datos local: datos personales, nunca dentro de la imagen
+data
+*.db
+*.db-wal
+*.db-shm
+
 # Dependencias y artefactos locales (se instalan en la imagen con npm ci)
 node_modules
 npm-debug.log*

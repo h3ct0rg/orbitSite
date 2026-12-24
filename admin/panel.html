@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Panel de Orby Technologic</title>
+  <meta name="theme-color" content="#F4F5FB">
+  <link rel="preload" href="/assets/fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/styles.css">
+  <link rel="stylesheet" href="/assets/css/orbit.css">
+  <link rel="stylesheet" href="/admin/assets/admin.css">
+  <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+  <script defer src="/admin/assets/chart.js"></script>
+  <script type="module" src="/admin/assets/panel.js"></script>
+  <script type="module" src="/admin/assets/password-toggle.js"></script>
+  <script type="module" src="/assets/js/orbit.js"></script>
+</head>
+<body class="panel">
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+  <svg class="sprite" aria-hidden="true" focusable="false">
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.8a3.5 3.5 0 0 1 0 6.4M18 14.4a6.5 6.5 0 0 1 3.5 5.6"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M21 20H3"/></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></symbol>
+    <symbol id="i-table" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="14" rx="2"/><path d="M3.5 10h17M10 10v9"/></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="m7 7 10 10M17 9v8H9"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3 2 20h20L12 3zM12 10v4M12 17h.01"/></symbol>
+    <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4.5"/><path d="M11.5 11.5 20 3M16 7l3 3"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7.5 8 6 8-6"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 12a8 8 0 0 1-14.3 4.9M4 12a8 8 0 0 1 14.3-4.9M18.5 3v4.5H14M5.5 21v-4.5H10"/></symbol>
+    <symbol id="i-archive" viewBox="0 0 24 24"><path d="M4 8v11h16V8M3 4h18v4H3zM10 12h4"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6.5 7l1 13h9l1-13M10 11v5M14 11v5"/></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7 11l5 5 5-5M4 20h16"/></symbol>
+    <symbol id="i-external" viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></symbol>
+    <symbol id="i-logout" viewBox="0 0 24 24"><path d="M14 4h5v16h-5M10 8l-4 4 4 4M6 12h9"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></symbol>
+  </svg>
+
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="#resumen" aria-label="Panel de Orby Technologic, ir al resumen">
+        <svg class="brand-glyph" viewBox="0 0 32 32" width="28" height="28" aria-hidden="true" focusable="false"><path d="M13 9 10 4M19 9l3-5" stroke="#8DB255" stroke-width="2" stroke-linecap="round"/><circle cx="10" cy="4" r="2.2" fill="#A8C972"/><circle cx="22" cy="4" r="2.2" fill="#A8C972"/><circle cx="16" cy="18" r="11" fill="#8DB255"/><g fill="#1C1A16" stroke="#4B5368" stroke-width="1.2"><circle cx="12" cy="18" r="3.6"/><circle cx="20" cy="18" r="3.6"/></g></svg>
+        <span class="brand-name">Orby Technologic</span>
+      </a>
+      <nav class="tabs" aria-label="Secciones del panel">
+        <a href="#resumen"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-chart"/></svg>Resumen</a>
+        <a href="#consultas"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-chat"/></svg>Consultas<span id="nav-badge" class="nav-badge" hidden><span id="nav-badge-count"></span><span class="sr-only"> nuevas</span></span></a>
+        <a href="#ajustes"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-settings"/></svg>Ajustes</a>
+      </nav>
+      <div class="topbar-side">
+        <span id="account" class="account"></span>
+        <a class="icon-btn" href="/" target="_blank" rel="noopener" aria-label="Abrir mi página en otra pestaña" title="Abrir mi página"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-external"/></svg></a>
+        <button id="logout" class="icon-btn" type="button" aria-label="Salir del panel" title="Salir"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-logout"/></svg></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="contenido" class="wrap" tabindex="-1">
+    <noscript><p class="notice">El panel necesita JavaScript para funcionar.</p></noscript>
+    <div id="notice-password" class="notice" hidden>
+      <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-key"/></svg>
+      <p><strong>Sigues usando la contraseña inicial.</strong> Cámbiala por una que solo tú conozcas.</p>
+      <a class="btn btn--secondary btn--sm" href="#ajustes/clave">Cambiar contraseña</a>
+    </div>
+    <div id="notice-mail" class="notice notice--error" hidden>
+      <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-alert"/></svg>
+      <p><strong id="notice-mail-text"></strong> Están guardadas aquí: puedes leerlas y reenviarlas.</p>
+      <a id="notice-mail-link" class="btn btn--secondary btn--sm" href="#consultas">Ver cuáles</a>
+    </div>
+
+    <div data-view="resumen">
+      <section class="hello" aria-labelledby="hello-title">
+        <svg class="orbit orbit--panel orbit--no-shadow" data-state="idle" viewBox="0 0 240 280" width="180" height="210" aria-hidden="true" focusable="false"><defs><radialGradient id="orbit-panel-skin" gradientUnits="userSpaceOnUse" cx="104" cy="98" r="120" fx="86" fy="72"><stop offset="0" stop-color="#C3E08D"/><stop offset=".3" stop-color="#A2C568"/><stop offset=".62" stop-color="#88AF50"/><stop offset=".88" stop-color="#688E3A"/><stop offset="1" stop-color="#54782D"/></radialGradient><radialGradient id="orbit-panel-rim" gradientUnits="userSpaceOnUse" cx="98" cy="98" r="118"><stop offset=".78" stop-color="#E2F5B8" stop-opacity="0"/><stop offset=".93" stop-color="#E2F5B8" stop-opacity=".5"/><stop offset="1" stop-color="#E2F5B8" stop-opacity=".55"/></radialGradient><linearGradient id="orbit-panel-skin-lin" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#B7D87B"/><stop offset=".55" stop-color="#8DB255"/><stop offset="1" stop-color="#668C39"/></linearGradient><radialGradient id="orbit-panel-bulb" cx=".5" cy=".5" r=".62" fx=".34" fy=".3"><stop offset="0" stop-color="#E0F4B4"/><stop offset=".45" stop-color="#A9CD6B"/><stop offset="1" stop-color="#628836"/></radialGradient><radialGradient id="orbit-panel-hi"><stop offset="0" stop-color="#fff" stop-opacity=".6"/><stop offset=".6" stop-color="#fff" stop-opacity=".16"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient><radialGradient id="orbit-panel-blush"><stop offset="0" stop-color="#EEF09A" stop-opacity=".5"/><stop offset="1" stop-color="#EEF09A" stop-opacity="0"/></radialGradient><radialGradient id="orbit-panel-socket"><stop offset=".72" stop-color="#4C6C2A"/><stop offset="1" stop-color="#789F44"/></radialGradient><radialGradient id="orbit-panel-lid" cx=".45" cy=".4" r=".62"><stop offset="0" stop-color="#A3C76A"/><stop offset="1" stop-color="#83AA4C"/></radialGradient><linearGradient id="orbit-panel-hand-r" gradientUnits="userSpaceOnUse" x1="192" y1="150" x2="228" y2="198"><stop offset="0" stop-color="#B7D87B"/><stop offset=".55" stop-color="#8DB255"/><stop offset="1" stop-color="#668C39"/></linearGradient><linearGradient id="orbit-panel-hand-l" gradientUnits="userSpaceOnUse" x1="58" y1="178" x2="88" y2="214"><stop offset="0" stop-color="#B7D87B"/><stop offset=".55" stop-color="#8DB255"/><stop offset="1" stop-color="#668C39"/></linearGradient><clipPath id="orbit-panel-chin-clip"><rect id="orbit-panel-c1" x="-5.2" y="-18" width="10.4" height="23" rx="5.2" transform="translate(78 204) rotate(25)"/><rect id="orbit-panel-c2" x="-6.2" y="-5.8" width="12.4" height="11.6" rx="5.7" transform="translate(81.5 190.5) rotate(20)"/><rect id="orbit-panel-c3" x="-6.8" y="-6" width="13.6" height="12" rx="6" transform="translate(74 183.5) rotate(8)"/><ellipse id="orbit-panel-c4" cx="70" cy="199" rx="15" ry="14.5"/></clipPath><clipPath id="orbit-panel-wave-clip"><rect id="orbit-panel-w1" x="-5.2" y="-26" width="10.4" height="30" rx="5.2" transform="translate(200.5 176) rotate(-15)"/><rect id="orbit-panel-w2" x="-5.2" y="-28" width="10.4" height="32" rx="5.2" transform="translate(210 172) rotate(3)"/><rect id="orbit-panel-w3" x="-5.2" y="-25" width="10.4" height="29" rx="5.2" transform="translate(219.5 176) rotate(21)"/><rect id="orbit-panel-w4" x="-5.2" y="-20" width="10.4" height="24" rx="5.2" transform="translate(198 190) rotate(-66)"/><rect id="orbit-panel-w5" x="-14" y="-14.5" width="28" height="29" rx="12" transform="translate(210 184.5) rotate(10)"/></clipPath><radialGradient id="orbit-panel-eye" cx=".5" cy=".55" r=".55"><stop offset="0" stop-color="#3B2515"/><stop offset=".7" stop-color="#22140B"/><stop offset="1" stop-color="#0F0905"/></radialGradient><radialGradient id="orbit-panel-iris" cx=".5" cy=".74" r=".68"><stop offset="0" stop-color="#A66C30"/><stop offset=".4" stop-color="#74461E"/><stop offset=".78" stop-color="#432812"/><stop offset="1" stop-color="#26160A"/></radialGradient><radialGradient id="orbit-panel-lens"><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity=".24"/></radialGradient><linearGradient id="orbit-panel-frame" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#504B8A"/><stop offset="1" stop-color="#211E42"/></linearGradient><linearGradient id="orbit-panel-knit" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#312E52"/><stop offset="1" stop-color="#17162B"/></linearGradient><linearGradient id="orbit-panel-side" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#07061A" stop-opacity=".55"/><stop offset=".28" stop-color="#07061A" stop-opacity="0"/><stop offset=".72" stop-color="#07061A" stop-opacity="0"/><stop offset="1" stop-color="#07061A" stop-opacity=".6"/></linearGradient><linearGradient id="orbit-panel-collar" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#1A1830"/><stop offset=".3" stop-color="#3B3864"/><stop offset=".7" stop-color="#24223E"/><stop offset="1" stop-color="#131225"/></linearGradient><linearGradient id="orbit-panel-sleeve-l" gradientUnits="userSpaceOnUse" x1="41.6" y1="226.2" x2="65.4" y2="242.8"><stop offset="0" stop-color="#403D6C"/><stop offset=".5" stop-color="#2A2848"/><stop offset="1" stop-color="#151428"/></linearGradient><linearGradient id="orbit-panel-sleeve-r" gradientUnits="userSpaceOnUse" x1="182.7" y1="221.6" x2="209.3" y2="230.4"><stop offset="0" stop-color="#1B1932"/><stop offset=".5" stop-color="#2A2848"/><stop offset="1" stop-color="#3B3864"/></linearGradient><linearGradient id="orbit-panel-shade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#07061A" stop-opacity=".75"/><stop offset="1" stop-color="#07061A" stop-opacity="0"/></linearGradient><linearGradient id="orbit-panel-edge" gradientUnits="userSpaceOnUse" x1="0" y1="204" x2="0" y2="258"><stop offset="0" stop-color="#D6CCFF" stop-opacity=".95"/><stop offset="1" stop-color="#D6CCFF" stop-opacity="0"/></linearGradient><pattern id="orbit-panel-rib" width="6" height="8" patternUnits="userSpaceOnUse"><rect width="1.5" height="8" fill="#07061A" opacity=".5"/><rect x="1.5" width="1.1" height="8" fill="#9C95D8" opacity=".2"/></pattern><pattern id="orbit-panel-rib-l" width="6" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(34.9)"><rect width="1.5" height="8" fill="#07061A" opacity=".5"/><rect x="1.5" width="1.1" height="8" fill="#9C95D8" opacity=".2"/></pattern><pattern id="orbit-panel-rib-r" width="6" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(18.4)"><rect width="1.5" height="8" fill="#07061A" opacity=".5"/><rect x="1.5" width="1.1" height="8" fill="#9C95D8" opacity=".2"/></pattern><radialGradient id="orbit-panel-ground"><stop offset="0" stop-color="#1E1B3A" stop-opacity=".34"/><stop offset="1" stop-color="#1E1B3A" stop-opacity="0"/></radialGradient><radialGradient id="orbit-panel-aura"><stop offset="0" stop-color="#A78BFA" stop-opacity=".62"/><stop offset=".55" stop-color="#7C6CF0" stop-opacity=".28"/><stop offset="1" stop-color="#6366F1" stop-opacity="0"/></radialGradient><radialGradient id="orbit-panel-glow"><stop offset="0" stop-color="#E6FFB0" stop-opacity=".95"/><stop offset=".45" stop-color="#B5F06A" stop-opacity=".45"/><stop offset="1" stop-color="#B5F06A" stop-opacity="0"/></radialGradient><clipPath id="orbit-panel-head-clip"><path d="M120 40C170 40 204 76 204 120C204 164 170 192 120 192C70 192 36 164 36 120C36 76 70 40 120 40Z"/></clipPath><clipPath id="orbit-panel-eye-l"><ellipse cx="86" cy="121" rx="24" ry="22"/></clipPath><clipPath id="orbit-panel-eye-r"><ellipse cx="154" cy="121" rx="24" ry="22"/></clipPath><clipPath id="orbit-panel-socket-l"><ellipse cx="86" cy="121.5" rx="27" ry="25"/></clipPath><clipPath id="orbit-panel-socket-r"><ellipse cx="154" cy="121.5" rx="27" ry="25"/></clipPath><clipPath id="orbit-panel-lens-l"><circle cx="86" cy="120" r="28.5"/></clipPath><clipPath id="orbit-panel-lens-r"><circle cx="154" cy="120" r="28.5"/></clipPath></defs><ellipse class="o-aura" cx="120" cy="146" rx="120" ry="134" fill="url(#orbit-panel-aura)"/><ellipse class="o-shadow" cx="120" cy="272" rx="74" ry="7.5" fill="url(#orbit-panel-ground)"/><g class="o-float"><g class="o-body"><path d="M82 208C62 211 45 224 41 250L40 256Q40 266 51 266H189Q200 266 200 256L199 250C195 224 178 211 158 208Z" fill="url(#orbit-panel-knit)"/><path d="M82 208C62 211 45 224 41 250L40 256Q40 266 51 266H189Q200 266 200 256L199 250C195 224 178 211 158 208Z" fill="url(#orbit-panel-rib)"/><path d="M82 208C62 211 45 224 41 250L40 256Q40 266 51 266H189Q200 266 200 256L199 250C195 224 178 211 158 208Z" fill="url(#orbit-panel-side)"/><path class="o-lift" d="M82 208C62 211 45 224 41 250L40 256Q40 266 51 266H189Q200 266 200 256L199 250C195 224 178 211 158 208Z" fill="#8F86E8" opacity=".17"/><path d="M83 208.5C63 211.5 46 224 41.5 250M157 208.5C177 211.5 194 224 198.5 250" fill="none" stroke="url(#orbit-panel-edge)" stroke-width="1.6" stroke-linecap="round"/><path d="M82 218Q120 231 158 218" fill="none" stroke="#07061A" stroke-width="5" stroke-linecap="round" opacity=".5"/><path d="M84 182H156C159.5 194 159.5 206 156 216Q120 226 84 216C80.5 206 80.5 194 84 182Z" fill="url(#orbit-panel-collar)"/><path d="M84 182H156C159.5 194 159.5 206 156 216Q120 226 84 216C80.5 206 80.5 194 84 182Z" fill="url(#orbit-panel-rib)"/><path d="M84 182H156C159.5 194 159.5 206 156 216Q120 226 84 216C80.5 206 80.5 194 84 182Z" fill="url(#orbit-panel-shade)"/><path d="M84.5 215Q120 225 155.5 215" fill="none" stroke="#B9AEF5" stroke-width="1.2" stroke-linecap="round" opacity=".45"/></g><g class="o-head"><g class="o-head-sway"><g class="o-ant o-ant-l"><g class="o-ant-sway"><circle class="o-glow" cx="60" cy="17" r="25" fill="url(#orbit-panel-glow)"/><path d="M78 57C80 45 74 38 57.6 19L62.4 15C76 31 86 40 101 50Z" fill="url(#orbit-panel-skin-lin)"/><g class="o-bulb"><circle cx="60" cy="17" r="11" fill="url(#orbit-panel-bulb)"/><ellipse cx="55.8" cy="12.4" rx="3.4" ry="2.3" fill="#fff" opacity=".8" transform="rotate(-35 55.8 12.4)"/></g></g></g><g class="o-ant o-ant-r"><g class="o-ant-sway"><circle class="o-glow" cx="180" cy="17" r="25" fill="url(#orbit-panel-glow)"/><path d="M162 57C160 45 166 38 182.4 19L177.6 15C164 31 154 40 139 50Z" fill="url(#orbit-panel-skin-lin)"/><g class="o-bulb"><circle cx="180" cy="17" r="11" fill="url(#orbit-panel-bulb)"/><ellipse cx="175.8" cy="12.4" rx="3.4" ry="2.3" fill="#fff" opacity=".8" transform="rotate(-35 175.8 12.4)"/></g></g></g><path d="M120 40C170 40 204 76 204 120C204 164 170 192 120 192C70 192 36 164 36 120C36 76 70 40 120 40Z" fill="url(#orbit-panel-skin)"/><path d="M120 40C170 40 204 76 204 120C204 164 170 192 120 192C70 192 36 164 36 120C36 76 70 40 120 40Z" fill="url(#orbit-panel-rim)"/><ellipse cx="88" cy="74" rx="48" ry="25" fill="url(#orbit-panel-hi)" transform="rotate(-27 88 74)"/><ellipse cx="84" cy="85" rx="27" ry="8" fill="url(#orbit-panel-hi)" opacity=".45" transform="rotate(-9 84 85)"/><ellipse cx="156" cy="85" rx="27" ry="8" fill="url(#orbit-panel-hi)" opacity=".3" transform="rotate(9 156 85)"/><g clip-path="url(#orbit-panel-head-clip)"><ellipse cx="62" cy="157" rx="19" ry="11" fill="url(#orbit-panel-blush)"/><ellipse cx="178" cy="157" rx="19" ry="11" fill="url(#orbit-panel-blush)"/></g><g class="o-face"><g class="o-eyes"><ellipse cx="86" cy="121.5" rx="27" ry="25" fill="url(#orbit-panel-socket)"/><ellipse cx="154" cy="121.5" rx="27" ry="25" fill="url(#orbit-panel-socket)"/><ellipse cx="86" cy="121" rx="24" ry="22" fill="url(#orbit-panel-eye)"/><ellipse cx="154" cy="121" rx="24" ry="22" fill="url(#orbit-panel-eye)"/><g clip-path="url(#orbit-panel-eye-l)"><g class="o-pupils"><circle cx="86" cy="122" r="17" fill="url(#orbit-panel-iris)"/><circle cx="86" cy="122" r="9" fill="#0A0604"/></g><ellipse cx="86" cy="99" rx="28" ry="10" fill="#000" opacity=".42"/></g><g clip-path="url(#orbit-panel-eye-r)"><g class="o-pupils"><circle cx="154" cy="122" r="17" fill="url(#orbit-panel-iris)"/><circle cx="154" cy="122" r="9" fill="#0A0604"/></g><ellipse cx="154" cy="99" rx="28" ry="10" fill="#000" opacity=".42"/></g><g fill="#fff"><circle cx="77.5" cy="112.5" r="5.8"/><circle cx="95.5" cy="131" r="2.5" opacity=".85"/><circle cx="145.5" cy="112.5" r="5.8"/><circle cx="163.5" cy="131" r="2.5" opacity=".85"/><ellipse cx="96.5" cy="110.5" rx="7" ry="3" opacity=".16" transform="rotate(-32 96.5 110.5)"/><ellipse cx="164.5" cy="110.5" rx="7" ry="3" opacity=".16" transform="rotate(-32 164.5 110.5)"/></g><g clip-path="url(#orbit-panel-socket-l)"><g class="o-lid"><ellipse cx="86" cy="121.5" rx="28" ry="26" fill="url(#orbit-panel-lid)"/><path d="M68 127.5Q86 138.5 104 127.5" fill="none" stroke="#3A5520" stroke-width="3" stroke-linecap="round"/></g></g><g clip-path="url(#orbit-panel-socket-r)"><g class="o-lid"><ellipse cx="154" cy="121.5" rx="28" ry="26" fill="url(#orbit-panel-lid)"/><path d="M136 127.5Q154 138.5 172 127.5" fill="none" stroke="#3A5520" stroke-width="3" stroke-linecap="round"/></g></g></g><g class="o-happy"><ellipse cx="86" cy="121.5" rx="27" ry="25" fill="url(#orbit-panel-lid)"/><ellipse cx="154" cy="121.5" rx="27" ry="25" fill="url(#orbit-panel-lid)"/><path d="M68 127Q86 105 104 127M136 127Q154 105 172 127" fill="none" stroke="#2C4016" stroke-width="4.6" stroke-linecap="round"/></g><g class="o-glasses"><circle cx="86" cy="120" r="28.5" fill="url(#orbit-panel-lens)"/><circle cx="154" cy="120" r="28.5" fill="url(#orbit-panel-lens)"/><g clip-path="url(#orbit-panel-lens-l)" fill="#fff"><rect x="-4.5" y="-44" width="9" height="88" opacity=".2" transform="translate(69 103) rotate(40)"/><rect x="-1.6" y="-44" width="3.2" height="88" opacity=".16" transform="translate(79 96) rotate(40)"/></g><g clip-path="url(#orbit-panel-lens-r)" fill="#fff"><rect x="-4.5" y="-44" width="9" height="88" opacity=".2" transform="translate(137 103) rotate(40)"/><rect x="-1.6" y="-44" width="3.2" height="88" opacity=".16" transform="translate(147 96) rotate(40)"/></g><g fill="none" stroke="url(#orbit-panel-frame)" stroke-linecap="round"><circle cx="86" cy="120" r="29.5" stroke-width="2.6"/><circle cx="154" cy="120" r="29.5" stroke-width="2.6"/><path d="M114.6 113Q120 107.5 125.4 113" stroke-width="2.6"/><path d="M56.8 115.5Q46 112.5 37.5 111M183.2 115.5Q194 112.5 202.5 111" stroke-width="2.3"/></g><path d="M57.5 112.4A29.5 29.5 0 0 1 80.9 90.95M125.5 112.4A29.5 29.5 0 0 1 148.9 90.95" fill="none" stroke="#E3E8FF" stroke-width="1" stroke-linecap="round" opacity=".9"/></g><path class="o-brows" d="M63 86Q82 84 99 75M177 86Q158 84 141 75" fill="none" stroke="#486826" stroke-width="4.2" stroke-linecap="round"/><path class="o-brows-focus" d="M67 80.5Q84 77.5 100 82M173 80.5Q156 77.5 140 82" fill="none" stroke="#486826" stroke-width="3.8" stroke-linecap="round"/><ellipse cx="120" cy="144" rx="10" ry="5" fill="url(#orbit-panel-hi)" opacity=".35"/><g fill="#49692A" opacity=".85"><circle cx="115" cy="151" r="1.6"/><circle cx="125" cy="151" r="1.6"/></g><g fill="none" stroke="#35501D" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><g class="o-m o-m-idle"><path d="M107.5 163.5Q120 174 132.5 163.5"/><path d="M104.8 161.2q-1.2 1.6-.5 3.4M135.2 161.2q1.2 1.6.5 3.4" stroke-width="1.6" opacity=".7"/></g><path class="o-m o-m-sending" d="M111.5 166.5Q120 169 128.5 166.5"/><g class="o-m o-m-success"><path d="M102 160Q120 166 138 160Q134 182 120 182Q106 182 102 160Z" fill="#4A1E1B" stroke-width="2.4"/><path d="M110.5 177.5Q120 170.5 129.5 177.5Q125 181 120 181Q115 181 110.5 177.5Z" fill="#F08F8B" stroke="none"/></g><ellipse class="o-m o-m-error" cx="120" cy="168" rx="5" ry="6.2" fill="#3A241A" stroke-width="2.2"/></g></g><g class="o-sweat"><path d="M194 58C201 68 204 75 201 80.5A8 8 0 0 1 187 80.5C184 75 187 68 194 58Z" fill="#C4E7FF" stroke="#62A9E6" stroke-width="1.4" stroke-linejoin="round"/><ellipse cx="191" cy="75.5" rx="1.6" ry="3.2" fill="#fff" opacity=".9"/></g></g></g><g class="o-hand-chin"><path d="M42 251L65 218" fill="none" stroke="url(#orbit-panel-sleeve-l)" stroke-width="29" stroke-linecap="round"/><path d="M42 251L65 218" fill="none" stroke="url(#orbit-panel-rib-l)" stroke-width="29" stroke-linecap="round" opacity=".8"/><path d="M30.8 243.2L53.8 210.2" fill="none" stroke="url(#orbit-panel-edge)" stroke-width="1.6" stroke-linecap="round"/><g clip-path="url(#orbit-panel-head-clip)" fill="#2C4516" opacity=".26"><rect x="-5.4" y="-33" width="10.8" height="38" rx="5.4" transform="translate(64 195) rotate(8)"/><ellipse cx="77" cy="189" rx="13" ry="10"/></g><g fill="#5A8031" stroke="#5A8031" stroke-width="2.2" stroke-linejoin="round"><use href="#orbit-panel-c1"/><use href="#orbit-panel-c2"/><use href="#orbit-panel-c3"/><use href="#orbit-panel-c4"/></g><rect x="52" y="174" width="40" height="42" fill="url(#orbit-panel-hand-l)" clip-path="url(#orbit-panel-chin-clip)"/><path d="M80 185.5q-3.2 2.2-3.8 5.8M69 190.8q7.5-.6 12 5.2M84.5 197.5q-2.5 1-3.5 3.5" fill="none" stroke="#5A8031" stroke-width="1.2" stroke-linecap="round" opacity=".75"/><rect x="-5.4" y="-33" width="10.8" height="38" rx="5.4" fill="url(#orbit-panel-skin-lin)" stroke="#5A8031" stroke-width="1.1" transform="translate(61 193) rotate(8)"/><ellipse cx="-1.8" cy="-20" rx="1.7" ry="9" fill="#fff" opacity=".3" transform="translate(61 193) rotate(8)"/><rect x="-15.5" y="-6" width="31" height="12" rx="5" fill="#25233F" stroke="#423F6E" stroke-width="1" transform="translate(65.5 217) rotate(34.9)"/><path d="M-9-4.5v9M-3-4.5v9M3-4.5v9M9-4.5v9" fill="none" stroke="#8E88C8" stroke-width="1.1" opacity=".4" transform="translate(65.5 217) rotate(34.9)"/></g><g class="o-hand-wave"><path d="M188 250L204 202" fill="none" stroke="url(#orbit-panel-sleeve-r)" stroke-width="28" stroke-linecap="round"/><path d="M188 250L204 202" fill="none" stroke="url(#orbit-panel-rib-r)" stroke-width="28" stroke-linecap="round" opacity=".8"/><path d="M200.5 254.2L216.5 206.2" fill="none" stroke="url(#orbit-panel-edge)" stroke-width="1.6" stroke-linecap="round"/><g fill="#5A8031" stroke="#5A8031" stroke-width="2.2" stroke-linejoin="round"><use href="#orbit-panel-w1"/><use href="#orbit-panel-w2"/><use href="#orbit-panel-w3"/><use href="#orbit-panel-w4"/><use href="#orbit-panel-w5"/></g><rect x="176" y="140" width="60" height="64" fill="url(#orbit-panel-hand-r)" clip-path="url(#orbit-panel-wave-clip)"/><path d="M203.5 173.5q1.2 3 .6 5.5M213.8 170.5q.2 3-.8 5.5" fill="none" stroke="#5A8031" stroke-width="1.2" stroke-linecap="round" opacity=".7"/><ellipse cx="205.5" cy="181" rx="4.5" ry="6.5" fill="#fff" opacity=".2" transform="rotate(20 205.5 181)"/><rect x="-15.5" y="-6" width="31" height="12" rx="5" fill="#25233F" stroke="#423F6E" stroke-width="1" transform="translate(204.5 201) rotate(18.4)"/><path d="M-9-4.5v9M-3-4.5v9M3-4.5v9M9-4.5v9" fill="none" stroke="#8E88C8" stroke-width="1.1" opacity=".4" transform="translate(204.5 201) rotate(18.4)"/></g></g></svg>
+        <div class="hello-bubble">
+          <h1 id="hello-title">Así va tu página</h1>
+          <p id="dash-headline" aria-live="polite">Cargando tus datos…</p>
+        </div>
+      </section>
+
+      <div class="range">
+        <fieldset class="segmented">
+          <legend class="sr-only">Periodo que quieres ver</legend>
+            <label><input type="radio" name="rango" value="hoy"><span>Hoy</span></label>
+            <label><input type="radio" name="rango" value="7"><span>7 días</span></label>
+            <label><input type="radio" name="rango" value="30" checked><span>30 días</span></label>
+            <label><input type="radio" name="rango" value="90"><span>90 días</span></label>
+            <label><input type="radio" name="rango" value="365"><span>12 meses</span></label>
+            <label><input type="radio" name="rango" value="otro"><span>Elegir fechas</span></label>
+        </fieldset>
+        <p id="range-text" class="range-text"></p>
+        <form id="range-custom" class="range-custom" hidden novalidate>
+          <label>Desde <input id="range-from" type="date" required></label>
+          <label>Hasta <input id="range-to" type="date" required></label>
+          <button type="submit" class="btn btn--primary btn--sm">Ver</button>
+          <p id="range-error" class="field-error" role="alert"></p>
+        </form>
+      </div>
+
+      <div id="dash-content" class="dash-content" aria-busy="true">
+        <div class="kpis" aria-hidden="true"><div class="kpi skeleton"></div><div class="kpi skeleton"></div><div class="kpi skeleton"></div><div class="kpi skeleton"></div><div class="kpi skeleton"></div></div>
+        <div class="grid" aria-hidden="true"><div class="panel-card skeleton span-8"></div><div class="panel-card skeleton span-4"></div></div>
+      </div>
+    </div>
+
+    <div data-view="consultas" hidden>
+      <div class="page-head">
+        <div><h1>Consultas</h1><p>Lo que te escriben desde el formulario de tu página.</p></div>
+        <a id="export-csv" class="btn btn--secondary btn--sm" href="/admin/api/consultas.csv" download><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-download"/></svg>Descargar para Excel</a>
+      </div>
+      <div id="inbox" class="inbox">
+        <section class="panel-card inbox-list" aria-label="Lista de consultas">
+          <div class="filters">
+            <div class="search"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-search"/></svg><input id="msg-search" type="search" aria-label="Buscar por nombre, correo, empresa o mensaje" placeholder="Buscar nombre, correo, mensaje…" maxlength="100"></div>
+            <select id="filter-state" aria-label="Filtrar por estado">
+              <option value="">Todas</option>
+              <option value="nueva">Nuevas</option>
+              <option value="atendida">Atendidas</option>
+              <option value="archivada">Archivadas</option>
+            </select>
+            <label class="option"><input id="filter-failed" type="checkbox"> Solo las que no llegaron por correo</label>
+          </div>
+          <p id="msg-count" class="msg-count" role="status"></p>
+          <ul id="msg-list" class="msg-list" role="list" aria-busy="true"></ul>
+          <nav id="pager" class="pager" aria-label="Páginas" hidden>
+            <button id="page-prev" type="button" class="btn btn--secondary btn--sm">Anterior</button>
+            <span id="page-text"></span>
+            <button id="page-next" type="button" class="btn btn--secondary btn--sm">Siguiente</button>
+          </nav>
+        </section>
+        <section id="detail" class="panel-card inbox-detail" aria-label="Consulta elegida"></section>
+      </div>
+    </div>
+
+    <div data-view="ajustes" hidden>
+      <div class="page-head"><div><h1>Ajustes</h1><p>A dónde llegan los avisos, tu contraseña y qué visitas se cuentan.</p></div></div>
+      <div class="settings">
+        <section class="panel-card" aria-labelledby="recipients-title">
+          <h2 id="recipients-title">Avisos por correo</h2>
+          <p class="card-help">Cada vez que alguien te escriba, enviaremos una copia a estos correos.</p>
+          <form id="recipients-form" novalidate>
+            <div class="field">
+              <label for="recipients">Enviar los avisos a</label>
+              <input id="recipients" type="text" inputmode="email" autocapitalize="none" autocomplete="off" spellcheck="false" maxlength="1300" placeholder="tucorreo@empresa.com, otro@empresa.com">
+              <p class="field-help">Hasta 5 correos, separados por coma. Déjalo vacío para usar el predeterminado.</p>
+              <p id="recipients-error" class="field-error" role="alert" hidden></p>
+            </div>
+            <p id="recipients-current" class="current"></p>
+            <div class="form-actions">
+              <button id="recipients-save" type="submit" class="btn btn--primary btn--sm">Guardar</button>
+              <button id="recipients-test" type="button" class="btn btn--secondary btn--sm"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-mail"/></svg>Guardar y enviar correo de prueba</button>
+            </div>
+          </form>
+        </section>
+
+        <section id="password-card" class="panel-card" aria-labelledby="password-title">
+          <h2 id="password-title">Cambiar contraseña</h2>
+          <p class="card-help">Al cambiarla se cierran las sesiones abiertas en otros aparatos.</p>
+          <form id="password-form" novalidate>
+              <div class="field">
+                <label for="pw-actual">Contraseña actual</label>
+                <div class="password-box">
+                  <input id="pw-actual" type="password" autocomplete="current-password" maxlength="128" required>
+                  <button type="button" class="password-toggle" data-toggle-password="pw-actual" data-name="contraseña actual" aria-label="Mostrar contraseña actual">Mostrar</button>
+                </div>
+                <p id="pw-actual-error" class="field-error" role="alert" hidden></p>
+              </div>
+              <div class="field">
+                <label for="pw-nueva">Contraseña nueva</label>
+                <div class="password-box">
+                  <input id="pw-nueva" type="password" autocomplete="new-password" maxlength="128" required>
+                  <button type="button" class="password-toggle" data-toggle-password="pw-nueva" data-name="contraseña nueva" aria-label="Mostrar contraseña nueva">Mostrar</button>
+                </div>
+                <p class="field-help">Al menos 8 caracteres. Una frase larga es más segura y fácil de recordar.</p>
+                <p id="pw-nueva-error" class="field-error" role="alert" hidden></p>
+              </div>
+              <div class="field">
+                <label for="pw-repetir">Repite la contraseña nueva</label>
+                <div class="password-box">
+                  <input id="pw-repetir" type="password" autocomplete="new-password" maxlength="128" required>
+                  <button type="button" class="password-toggle" data-toggle-password="pw-repetir" data-name="repite la contraseña nueva" aria-label="Mostrar repite la contraseña nueva">Mostrar</button>
+                </div>
+                <p id="pw-repetir-error" class="field-error" role="alert" hidden></p>
+              </div>
+            <div class="form-actions"><button id="password-save" type="submit" class="btn btn--primary btn--sm">Cambiar contraseña</button></div>
+          </form>
+        </section>
+
+        <section class="panel-card" aria-labelledby="visits-title">
+          <h2 id="visits-title">Tus propias visitas</h2>
+          <label class="option option--big"><input id="opt-out" type="checkbox"><span><strong>No contar mis visitas en este navegador</strong><small>Así tus pruebas no se mezclan con las visitas de tus clientes. Actívalo en cada celular o computadora que uses.</small></span></label>
+          <p class="card-help">La estadística se guarda durante <span id="retention">2 años</span> y luego se borra sola. Las consultas no se borran nunca, salvo que tú las elimines.</p>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <dialog id="delete-dialog" class="dialog" aria-labelledby="delete-title">
+    <form method="dialog">
+      <h2 id="delete-title">¿Eliminar esta consulta?</h2>
+      <p>Se borrará la consulta de <strong id="delete-name"></strong> y no podrás recuperarla.</p>
+      <div class="form-actions">
+        <button class="btn btn--secondary btn--sm" value="cancelar" autofocus>Cancelar</button>
+        <button class="btn btn--danger btn--sm" value="eliminar">Sí, eliminar</button>
+      </div>
+    </form>
+  </dialog>
+  <div id="toast" class="toast" role="status"></div>
+</body>
+</html>

@@ -76,11 +76,11 @@ test('honeypot lleno → 200 sin enviar', async () => {
   assert.equal(transport.sent.length, 0);
 });
 
-test('fallo del transporte → 5xx {ok:false}', async () => {
+test('fallo del transporte → la consulta queda guardada y el visitante ve éxito', async () => {
   transport.fail = true;
   const res = await post(valid());
-  assert.ok(res.status >= 500);
-  assert.deepEqual(await res.json(), { ok: false, error: 'send_failed' });
+  assert.equal(res.status, 200);
+  assert.deepEqual(await res.json(), { ok: true });
 });
 
 test('body > 16kb → 413', async () => {
@@ -136,7 +136,7 @@ test('estáticos: / sirve la landing con cabeceras de seguridad', async () => {
 });
 
 test('no se exponen .env, server/, package.json ni node_modules', async () => {
-  for (const p of ['/.env', '/server/app.js', '/server/index.js', '/package.json', '/node_modules/express/package.json', '/.env.example', '/%2e%2e/.env', '/assets/../../.env']) {
+  for (const p of ['/.env', '/server/app.js', '/server/index.js', '/package.json', '/node_modules/express/package.json', '/data/orby.db', '/admin/panel.html', '/.env.example', '/%2e%2e/.env', '/assets/../../.env']) {
     const res = await fetch(`${base}${p}`);
     assert.equal(res.status, 404, p);
   }

@@ -1,2 +1,7 @@
 .env
 node_modules/
+# Base de datos local (consultas y estadística)
+data/
+*.db
+*.db-wal
+*.db-shm

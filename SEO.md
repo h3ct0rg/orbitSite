@@ -67,7 +67,7 @@ Requisito del servidor: el sitio debe servirse **solo por HTTPS** y con un únic
 ## Paso 5 · Medición
 
 - Search Console ya te da búsquedas, clics y posición sin instalar nada.
-- Si quieres analítica de visitas, el sitio publica eventos (clics en CTA, envío del formulario) en `window.dataLayer` cuando activas `analytics.enabled` en `public/assets/js/config.js`. Para conectarlo a Google Analytics 4/Tag Manager o a una alternativa sin cookies (Plausible, Umami) hay que añadir su script y **ampliar la política de seguridad (CSP) del servidor** para su dominio, y actualizar el aviso de privacidad (hoy dice que no hay cookies de seguimiento).
+- Para ver visitas, secciones y proyectos más vistos, clics y consultas, el sitio trae su propio panel privado (sin cookies ni terceros); ver [README](README.md). Si algún día quieres añadir Google Analytics u otra herramienta externa, habría que **ampliar la política de seguridad (CSP) del servidor** y actualizar el aviso de privacidad.
 
 ## Cómo crecer en búsquedas (próximos pasos de contenido)
 

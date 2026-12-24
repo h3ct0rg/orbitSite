@@ -14,11 +14,16 @@ services:
       PORT: "3000" # puerto interno fijo; el externo es HOST_PORT
       # Confía solo en el proxy del host / red Docker; IPs públicas nunca pueden falsificar X-Forwarded-For.
       TRUST_PROXY: ${TRUST_PROXY:-loopback, uniquelocal}
+      DB_PATH: /app/data/orby.db # dentro del volumen orby-data
+    volumes:
+      # Consultas, estadística y ajustes. Sobrevive a actualizaciones; "docker compose down -v" lo BORRA.
+      - orby-data:/app/data
     ports:
       # Por defecto solo accesible desde el propio servidor (el proxy inverso). D14.
       - "${HOST_BIND:-127.0.0.1}:${HOST_PORT:-3000}:3000"
     restart: unless-stopped
     init: true
+    stop_grace_period: 20s # el apagado espera hasta 10 s a los correos en curso
     read_only: true
     tmpfs:
       - /tmp
@@ -42,6 +47,10 @@ services:
     #   - traefik
     networks:
       - nginx-network
+
+volumes:
+  orby-data:
+    name: orby-data
 
 networks:
   # Red del nginx-proxy-manager del servidor (proxy hacia orby-landing:3000).

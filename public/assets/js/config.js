@@ -13,9 +13,9 @@ export const config = {
     facebook: '',
     x: '',
   },
-  // Analítica: si se habilita, los eventos se publican en window.dataLayer (sin datos de los campos).
+  // Estadística propia y anónima (analytics.js → /api/evento → panel). Sin cookies ni terceros.
   analytics: {
-    enabled: false,
+    enabled: true,
   },
   // Tiempo máximo de espera del envío del formulario (ms).
   requestTimeoutMs: 15000,
