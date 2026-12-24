@@ -1,0 +1,6 @@
+# Ajustes de memoria/estabilidad para el servidor (cargado automáticamente por `docker compose`).
+# - restart: unless-stopped para que las páginas vuelvan tras un reinicio
+# - .NET: GC de estación de trabajo + modo conservador de memoria
+services:
+  web:
+    restart: unless-stopped

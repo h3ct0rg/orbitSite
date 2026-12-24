@@ -2,8 +2,11 @@
 # TLS lo termina el proxy inverso del servidor (Caddy/nginx/Traefik); ver README → Docker.
 services:
   web:
+    mem_limit: 192m
+    cpus: 0.5
     build: .
     image: orby-landing:latest
+    container_name: orby-landing
     env_file: .env
     environment:
       NODE_ENV: production
@@ -37,7 +40,13 @@ services:
     #   - traefik.http.services.orby.loadbalancer.server.port=3000
     # networks:
     #   - traefik
+    networks:
+      - nginx-network
 
-# networks:
+networks:
+  # Red del nginx-proxy-manager del servidor (proxy hacia orby-landing:3000).
+  nginx-network:
+    external: true
+    name: nginx-manager_default
 #   traefik:
 #     external: true
