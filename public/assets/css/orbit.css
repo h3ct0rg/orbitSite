@@ -1,0 +1,153 @@
+/* ==========================================================================
+   Orbit · mascota de Orby Technologic (ilustración SVG en línea)
+   Contrato: <svg class="orbit orbit--<variante>" data-state="idle|sending|success|error"
+             viewBox="0 0 240 280" aria-hidden="true" focusable="false">
+   - El ancho de cada variante lo fija la página (.orbit--hero { width: … }).
+   - .is-offscreen pausa todas las animaciones (lo alterna main.js).
+   - orbit.js escribe --orbit-look-x / --orbit-look-y (−1…1) para la mirada.
+     La página puede fijar una mirada por defecto: .orbit--contact { --orbit-look-x: .5; }
+   - Modificadores opcionales (se añaden a la clase del svg): .orbit--on-dark (halo y
+     realce del jersey para fondos oscuros, sin sombra de suelo) y .orbit--no-shadow
+     (oculta la sombra de suelo cuando el busto se hunde tras un borde).
+   - Cada instancia lleva sus propios <defs> con ids de prefijo único (orbit-hero-…).
+   ========================================================================== */
+
+.orbit { display: block; height: auto; overflow: visible; }
+
+/* ---------- Geometría de las transformaciones (unidades del viewBox) ---------- */
+.orbit .o-float,
+.orbit .o-shadow,
+.orbit .o-body,
+.orbit .o-head,
+.orbit .o-head-sway,
+.orbit .o-ant,
+.orbit .o-ant-sway,
+.orbit .o-hand-wave { transform-box: view-box; }
+.orbit .o-shadow { transform-origin: 120px 272px; }
+.orbit .o-body { transform-origin: 120px 266px; }
+.orbit .o-head,
+.orbit .o-head-sway { transform-origin: 120px 196px; }
+.orbit .o-ant-l,
+.orbit .o-ant-l .o-ant-sway { transform-origin: 89px 52px; }
+.orbit .o-ant-r,
+.orbit .o-ant-r .o-ant-sway { transform-origin: 151px 52px; }
+.orbit .o-hand-wave { transform-origin: 188px 250px; }
+.orbit .o-bulb,
+.orbit .o-glow,
+.orbit .o-sweat { transform-box: fill-box; transform-origin: center; }
+
+/* Párpados: recogidos sobre el ojo; el parpadeo los baja dentro de su recorte */
+.orbit .o-lid { transform: translateY(-55px); }
+
+/* Mirada: orbit.js mueve iris y, muy poco, los rasgos (sensación de volumen) */
+.orbit .o-pupils {
+  transform: translate(calc(var(--orbit-look-x, 0) * 6.5px), calc(var(--orbit-look-y, 0) * 5px));
+}
+.orbit .o-face {
+  transform: translate(calc(var(--orbit-look-x, 0) * 1.6px), calc(var(--orbit-look-y, 0) * 1.2px));
+}
+
+/* ---------- Piezas que solo aparecen en algún estado o variante ---------- */
+.orbit .o-m-sending,
+.orbit .o-m-success,
+.orbit .o-m-error,
+.orbit .o-brows,
+.orbit .o-brows-focus,
+.orbit .o-happy,
+.orbit .o-hand-wave,
+.orbit .o-sweat,
+.orbit .o-glow,
+.orbit .o-aura,
+.orbit .o-lift { display: none; }
+
+.orbit--on-dark .o-lift,
+.orbit--on-dark .o-aura { display: inline; }
+.orbit--on-dark .o-shadow,
+.orbit--no-shadow .o-shadow { display: none; }
+
+/* Enviando: concentrado, mira hacia arriba, antenas emitiendo */
+.orbit[data-state="sending"] .o-m-idle { display: none; }
+.orbit[data-state="sending"] .o-m-sending,
+.orbit[data-state="sending"] .o-brows-focus,
+.orbit[data-state="sending"] .o-glow { display: inline; }
+.orbit[data-state="sending"] .o-pupils { transform: translate(-2px, -4.5px); }
+
+/* Éxito: ojos felices, sonrisa abierta y saludo */
+.orbit[data-state="success"] .o-m-idle,
+.orbit[data-state="success"] .o-eyes,
+.orbit[data-state="success"] .o-hand-chin { display: none; }
+.orbit[data-state="success"] .o-m-success,
+.orbit[data-state="success"] .o-happy,
+.orbit[data-state="success"] .o-hand-wave { display: inline; }
+
+/* Error: cejas preocupadas, boca en «o», cabeza ladeada, antenas caídas */
+.orbit[data-state="error"] .o-m-idle { display: none; }
+.orbit[data-state="error"] .o-m-error,
+.orbit[data-state="error"] .o-brows,
+.orbit[data-state="error"] .o-sweat { display: inline; }
+.orbit[data-state="error"] .o-head { transform: rotate(-6deg); }
+.orbit[data-state="error"] .o-ant-l { transform: rotate(-13deg); }
+.orbit[data-state="error"] .o-ant-r { transform: rotate(15deg); }
+.orbit[data-state="error"] .o-pupils { transform: translate(1.5px, 3px); }
+
+/* ---------- Movimiento (solo si el usuario no pidió reducirlo) ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .orbit .o-pupils { transition: transform 260ms cubic-bezier(.22, 1, .36, 1); }
+  .orbit .o-face { transition: transform 420ms cubic-bezier(.22, 1, .36, 1); }
+  .orbit .o-head,
+  .orbit .o-ant { transition: transform 380ms cubic-bezier(.34, 1.4, .64, 1); }
+
+  .orbit .o-float { animation: orbit-float 6s cubic-bezier(.45, 0, .55, 1) infinite alternate; }
+  .orbit .o-shadow { animation: orbit-shadow 6s cubic-bezier(.45, 0, .55, 1) infinite alternate; }
+  .orbit .o-body { animation: orbit-breathe 4.2s ease-in-out infinite alternate; }
+  .orbit .o-head-sway { animation: orbit-sway 7s ease-in-out -2s infinite alternate; }
+  .orbit .o-ant-l .o-ant-sway { animation: orbit-antenna 3.8s ease-in-out infinite alternate; }
+  .orbit .o-ant-r .o-ant-sway { animation: orbit-antenna 4.4s ease-in-out -2.1s infinite alternate; }
+  .orbit .o-lid { animation: orbit-blink 5.6s linear 1.2s infinite; }
+  .orbit--contact .o-lid { animation-delay: 3s; }
+  .orbit--cta .o-lid { animation-delay: 2.1s; }
+
+  .orbit[data-state="sending"] .o-bulb { animation: orbit-pulse 900ms ease-in-out infinite alternate; }
+  .orbit[data-state="sending"] .o-glow { animation: orbit-glow 900ms ease-in-out infinite alternate; }
+  .orbit[data-state="sending"] .o-ant-r .o-glow,
+  .orbit[data-state="sending"] .o-ant-r .o-bulb { animation-delay: -450ms; }
+
+  .orbit[data-state="success"] .o-float {
+    animation: orbit-hop 520ms cubic-bezier(.22, 1, .36, 1), orbit-float 6s cubic-bezier(.45, 0, .55, 1) 520ms infinite alternate;
+  }
+  .orbit[data-state="success"] .o-hand-wave { animation: orbit-wave 2.4s ease-in-out 120ms both; }
+
+  .orbit[data-state="error"] .o-sweat { animation: orbit-sweat 2.6s ease-in 200ms infinite both; }
+
+  .orbit.is-offscreen,
+  .orbit.is-offscreen * { animation-play-state: paused !important; }
+}
+
+@keyframes orbit-float { from { transform: translateY(3px); } to { transform: translateY(-4px); } }
+@keyframes orbit-shadow { from { transform: scale(1); opacity: 1; } to { transform: scale(.88); opacity: .7; } }
+@keyframes orbit-breathe { from { transform: scale(1); } to { transform: scale(1.012, 1.022); } }
+@keyframes orbit-sway { from { transform: rotate(-1.3deg); } to { transform: rotate(1.3deg) translateY(-.8px); } }
+@keyframes orbit-antenna { from { transform: rotate(-5deg); } to { transform: rotate(5deg); } }
+@keyframes orbit-blink {
+  0%, 93% { transform: translateY(-55px); }
+  95.5% { transform: translateY(0); }
+  98%, 100% { transform: translateY(-55px); }
+}
+@keyframes orbit-pulse { from { transform: scale(.94); } to { transform: scale(1.14); } }
+@keyframes orbit-glow { from { opacity: .25; transform: scale(.7); } to { opacity: 1; transform: scale(1.1); } }
+@keyframes orbit-hop { 0% { transform: translateY(3px); } 45% { transform: translateY(-14px); } 100% { transform: translateY(3px); } }
+@keyframes orbit-wave {
+  0% { transform: rotate(10deg) translateY(14px); }
+  14% { transform: rotate(-7deg); }
+  30% { transform: rotate(11deg); }
+  46% { transform: rotate(-7deg); }
+  62% { transform: rotate(10deg); }
+  78% { transform: rotate(-4deg); }
+  100% { transform: rotate(0); }
+}
+@keyframes orbit-sweat {
+  0% { opacity: 0; transform: translateY(-5px) scale(.6); }
+  18% { opacity: 1; transform: translateY(0) scale(1); }
+  70% { opacity: 1; transform: translateY(5px) scale(1); }
+  100% { opacity: 0; transform: translateY(12px) scale(.9); }
+}

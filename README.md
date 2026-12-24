@@ -6,13 +6,14 @@ Landing de una sola página (HTML + CSS + JS vanilla) servida por Node + Express
 
 ```
 public/                  ← lo único que se sirve al navegador
-  index.html             landing
+  index.html             landing (hero, marquesina, proyectos reales, servicios, proceso, nosotros, FAQ, contacto)
   privacidad.html        aviso de privacidad
   assets/css/styles.css  estilos (tokens de diseño en :root)
-  assets/js/main.js      navegación, reveal, formulario
+  assets/js/main.js      navegación, reveal, marquesina, parallax del hero, formulario
   assets/js/config.js    canales de contacto opcionales y analítica
   assets/js/validation.js reglas de validación (compartidas con el servidor)
   assets/img/            favicon.svg, og-image.png (1200×630), logo-512.png, apple-touch-icon.png
+  assets/img/proyectos/  capturas reales (webp) de las plataformas del portafolio
   assets/fonts/          Plus Jakarta Sans autoalojada (woff2 + OFL)
   robots.txt, sitemap.xml SEO (ver SEO.md)
 server/
@@ -56,7 +57,9 @@ Las credenciales y el correo receptor viven solo en `.env` (está en `.gitignore
 
 3. Canales opcionales (correo público, teléfono, WhatsApp, redes): edita `public/assets/js/config.js`. Un valor vacío oculta el canal; si todos están vacíos, el bloque "Otros canales" no aparece. Las redes solo se muestran con URL `https://`.
 
-4. Opciones del formulario (tipo de proyecto, presupuesto, plazo): las listas blancas están en `public/assets/js/validation.js` y las opciones visibles en `public/index.html`; si cambias una, cambia la otra.
+4. Proyectos del portafolio (sección `#proyectos`): el texto y los enlaces están en `public/index.html` (y en el `ItemList` del JSON-LD); las capturas en `public/assets/img/proyectos/` (`<proyecto>-desktop.webp` 1200×750, `<proyecto>-movil.webp` 390×844). Se sirven locales porque la CSP solo admite recursos propios: no enlaces imágenes de otros dominios ni uses `style=""` inline.
+
+5. Opciones del formulario (tipo de proyecto, presupuesto, plazo): las listas blancas están en `public/assets/js/validation.js` y las opciones visibles en `public/index.html`; si cambias una, cambia la otra.
 
 ## Ejecución
 
