@@ -12,7 +12,7 @@ public/                  ← lo único que se sirve al navegador
   assets/js/main.js      navegación, reveal, marquesina, parallax del hero, formulario
   assets/js/config.js    canales de contacto opcionales y analítica
   assets/js/validation.js reglas de validación (compartidas con el servidor)
-  assets/img/            favicon.svg, og-image.png (1200×630), logo-512.png, apple-touch-icon.png
+  assets/img/            favicon.svg, og-image.jpg (1200×630), logo-512.png, apple-touch-icon.png
   assets/img/proyectos/  capturas reales (webp) de las plataformas del portafolio
   assets/fonts/          Plus Jakarta Sans autoalojada (woff2 + OFL)
   robots.txt, sitemap.xml SEO (ver SEO.md)
@@ -102,7 +102,7 @@ curl -i -X POST http://localhost:3000/api/contact -H "content-type: application/
 curl -i http://localhost:3000/.env                                                                       # → 404
 ```
 
-## Despliegue con Docker (https://orbit.thesender.net)
+## Despliegue con Docker (https://orby.thesender.net)
 
 Imagen `node:24-alpine` multi-stage, usuario no root, `npm ci --omit=dev`, `HEALTHCHECK` contra `GET /healthz`. El compose publica el contenedor solo en `127.0.0.1:${HOST_PORT:-3000}`: el tráfico público entra por un proxy inverso con TLS en el mismo servidor.
 
@@ -121,7 +121,7 @@ Imagen `node:24-alpine` multi-stage, usuario no root, `npm ci --omit=dev`, `HEAL
    docker compose logs -f web            # logs rotados: 3 × 10 MB
    ```
 4. Actualizar: `git pull && docker compose up -d --build`. Parar: `docker compose down`.
-5. Envía una consulta de prueba desde https://orbit.thesender.net y confirma su llegada a `CONTACT_TO`.
+5. Envía una consulta de prueba desde https://orby.thesender.net y confirma su llegada a `CONTACT_TO`.
 
 ### Proxy inverso (TLS)
 
@@ -129,17 +129,17 @@ El proxy debe **reemplazar o añadir** `X-Forwarded-For` con la IP real del clie
 
 **Caddy** (`/etc/caddy/Caddyfile`, certificado automático):
 ```caddy
-orbit.thesender.net {
+orby.thesender.net {
 	encode zstd gzip
 	reverse_proxy 127.0.0.1:3000
 }
 ```
 
-**nginx** (certificado con `certbot --nginx -d orbit.thesender.net`):
+**nginx** (certificado con `certbot --nginx -d orby.thesender.net`):
 ```nginx
 server {
     listen 443 ssl http2;
-    server_name orbit.thesender.net;
+    server_name orby.thesender.net;
     # ssl_certificate / ssl_certificate_key gestionados por certbot
     client_max_body_size 32k;
     location / {
@@ -149,7 +149,7 @@ server {
         proxy_set_header X-Forwarded-Proto $scheme;
     }
 }
-server { listen 80; server_name orbit.thesender.net; return 301 https://$host$request_uri; }
+server { listen 80; server_name orby.thesender.net; return 301 https://$host$request_uri; }
 ```
 
 **Traefik**: en `docker-compose.yml` hay labels comentadas; descoméntalas, quita `ports` y une el servicio a la red externa de Traefik.

@@ -1,4 +1,4 @@
-# Orby Technologic · landing (https://orbit.thesender.net)
+# Orby Technologic · landing (https://orby.thesender.net)
 # TLS lo termina el proxy inverso del servidor (Caddy/nginx/Traefik); ver README → Docker.
 services:
   web:
@@ -34,7 +34,7 @@ services:
     # Traefik (opcional): descomenta, quita "ports" y une el servicio a la red de Traefik.
     # labels:
     #   - traefik.enable=true
-    #   - traefik.http.routers.orby.rule=Host(`orbit.thesender.net`)
+    #   - traefik.http.routers.orby.rule=Host(`orby.thesender.net`)
     #   - traefik.http.routers.orby.entrypoints=websecure
     #   - traefik.http.routers.orby.tls.certresolver=letsencrypt
     #   - traefik.http.services.orby.loadbalancer.server.port=3000

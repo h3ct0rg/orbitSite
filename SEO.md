@@ -1,4 +1,4 @@
-# Guía SEO para el propietario · orbit.thesender.net
+# Guía SEO para el propietario · orby.thesender.net
 
 Esta guía explica qué ya está hecho en el sitio y qué pasos te tocan a ti para que Google y Bing encuentren, entiendan y muestren la landing de Orby Technologic.
 
@@ -15,7 +15,7 @@ Esta guía explica qué ya está hecho en el sitio y qué pasos te tocan a ti pa
 |---|---|
 | Título y descripción orientados a «software a medida» y «empresa de desarrollo de software», con mención de los proyectos reales | `public/index.html` (`<title>`, `meta description`) |
 | URL canónica absoluta, `hreflang="es"` y `lang="es"` | `public/index.html`, `public/privacidad.html` |
-| Open Graph y Twitter/X card con imagen 1200×630 | `public/assets/img/og-image.png` |
+| Open Graph y Twitter/X card con imagen 1200×630 | `public/assets/img/og-image.jpg` |
 | Datos estructurados JSON-LD: `Organization` (con servicios y logo), `WebSite`, `WebPage`, `FAQPage` | `<script type="application/ld+json">` en `public/index.html` |
 | `robots.txt` (permite todo salvo `/api/`) y `sitemap.xml` | `public/robots.txt`, `public/sitemap.xml` |
 | Fuente autoalojada con precarga y `font-display: swap`; sin peticiones a terceros | `public/assets/fonts/`, `public/assets/css/styles.css` |
@@ -29,16 +29,16 @@ Los datos estructurados contienen **solo información real**: nombre, URL, logo,
 1. Entra en <https://search.google.com/search-console> con la cuenta de Google de la empresa.
 2. **Añadir propiedad**. Tienes dos opciones:
    - **Dominio** (recomendada si controlas el DNS de `thesender.net`): escribe `thesender.net`. Google te dará un registro **TXT** (`google-site-verification=...`). Créalo en el panel DNS de tu proveedor para `thesender.net` (host `@`), espera a que propague (minutos u horas) y pulsa **Verificar**. Cubre todos los subdominios, incluido `orbit.`.
-   - **Prefijo de URL**: escribe `https://orbit.thesender.net/`. Verifica con un registro TXT/CNAME de DNS o subiendo el archivo HTML que te da Google a `public/` (por ejemplo `public/google1234abcd.html`) y redeplegando.
+   - **Prefijo de URL**: escribe `https://orby.thesender.net/`. Verifica con un registro TXT/CNAME de DNS o subiendo el archivo HTML que te da Google a `public/` (por ejemplo `public/google1234abcd.html`) y redeplegando.
 3. Menú **Sitemaps** → escribe `sitemap.xml` → **Enviar**. Debe quedar en estado «Correcto» con 2 URL detectadas.
-4. Menú **Inspección de URLs** → pega `https://orbit.thesender.net/` → **Probar URL publicada** → si todo está bien, **Solicitar indexación**. Repite con `https://orbit.thesender.net/privacidad.html` (opcional).
+4. Menú **Inspección de URLs** → pega `https://orby.thesender.net/` → **Probar URL publicada** → si todo está bien, **Solicitar indexación**. Repite con `https://orby.thesender.net/privacidad.html` (opcional).
 5. Revisa cada semana durante el primer mes: **Páginas** (indexación), **Rendimiento** (búsquedas por las que apareces, clics, posición media) y **Experiencia → Core Web Vitals**.
 
 ## Paso 2 · Bing Webmaster Tools (también alimenta DuckDuckGo, Ecosia y Copilot)
 
 1. Entra en <https://www.bing.com/webmasters>.
 2. Opción rápida: **Importar desde Google Search Console** (copia propiedad y sitemap).
-3. Si no, añade `https://orbit.thesender.net/`, verifica por DNS (CNAME) o archivo XML, y envía `https://orbit.thesender.net/sitemap.xml`.
+3. Si no, añade `https://orby.thesender.net/`, verifica por DNS (CNAME) o archivo XML, y envía `https://orby.thesender.net/sitemap.xml`.
 4. Usa **Inspección de URL → Solicitar indexación** igual que en Google.
 
 ## Paso 3 · Google Business Profile (perfil de empresa)
@@ -49,18 +49,18 @@ Te ayuda a aparecer en búsquedas de marca y en Maps aunque no tengas oficina ab
 2. Categoría sugerida: **Desarrollador de software** (o «Empresa de software»).
 3. Cuando pregunte si los clientes visitan tu local, responde **No** y configúralo como **empresa de servicios a domicilio / zona de servicio**: así **la dirección no se muestra públicamente**. Google puede pedirla igualmente para verificar (videollamada, vídeo o correo postal); solo la ve Google.
 4. Define la **zona de servicio** que realmente atiendes (ciudades, regiones o país).
-5. Sitio web: `https://orbit.thesender.net/`. Añade descripción, servicios (los seis de la web) y fotos/logo (`public/assets/img/logo-512.png`).
+5. Sitio web: `https://orby.thesender.net/`. Añade descripción, servicios (los seis de la web) y fotos/logo (`public/assets/img/logo-512.png`).
 6. Pide reseñas **solo a clientes reales** al terminar proyectos. Nunca las inventes ni las compres (además de ser engañoso, Google las elimina y puede suspender el perfil).
 
 ## Paso 4 · Comprobaciones técnicas (después de cada despliegue importante)
 
 | Herramienta | Qué mirar |
 |---|---|
-| [Prueba de resultados enriquecidos](https://search.google.com/test/rich-results) con `https://orbit.thesender.net/` | Detecta `Organization` y `FAQPage` sin errores. |
+| [Prueba de resultados enriquecidos](https://search.google.com/test/rich-results) con `https://orby.thesender.net/` | Detecta `Organization` y `FAQPage` sin errores. |
 | [Validador de Schema.org](https://validator.schema.org/) | Todo el JSON-LD sin errores ni advertencias graves. |
 | [PageSpeed Insights](https://pagespeed.web.dev/) (móvil y escritorio) | LCP < 2,5 s, INP < 200 ms, CLS < 0,1. Los datos de campo tardan semanas en aparecer porque requieren visitas reales. |
 | Vista previa al compartir (pega el enlace en WhatsApp, LinkedIn o el [Post Inspector de LinkedIn](https://www.linkedin.com/post-inspector/)) | Se ve la imagen 1200×630 con Orbit y el título. Si ves una versión antigua, LinkedIn/Facebook permiten «volver a obtener». |
-| `https://orbit.thesender.net/robots.txt` y `/sitemap.xml` | Responden 200 en el dominio real (no 404 ni redirección a la portada). |
+| `https://orby.thesender.net/robots.txt` y `/sitemap.xml` | Responden 200 en el dominio real (no 404 ni redirección a la portada). |
 
 Requisito del servidor: el sitio debe servirse **solo por HTTPS** y con un único dominio (redirige `http://` → `https://`; si existiera `www.orbit...`, redirígelo a la versión sin `www`).
 
