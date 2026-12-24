@@ -123,6 +123,42 @@ if (hasIO && !reducedMotion.matches) {
   $$('[data-reveal]').forEach((el) => reveal.observe(el));
 }
 
+/* ---------- Marquesina "lo que construimos": botón de pausa ---------- */
+const ticker = $('.ticker');
+const tickerToggle = $('.ticker-toggle');
+if (ticker && tickerToggle && !reducedMotion.matches) {
+  tickerToggle.hidden = false;
+  tickerToggle.addEventListener('click', () => {
+    const paused = ticker.classList.toggle('is-paused');
+    tickerToggle.setAttribute('aria-pressed', String(paused));
+  });
+}
+
+/* ---------- Hero: las capturas siguen levemente al puntero (solo ratón, sin reduced-motion) ---------- */
+const stage = $('.hero-stage');
+const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
+if (stage && finePointer.matches && !reducedMotion.matches) {
+  const hero = stage.closest('.hero');
+  const clamp = (n) => Math.max(-1, Math.min(1, n));
+  let frame = 0;
+  const setTilt = (x, y) => {
+    stage.style.setProperty('--mx', x.toFixed(3));
+    stage.style.setProperty('--my', y.toFixed(3));
+  };
+  hero.addEventListener('pointermove', (e) => {
+    if (frame) return;
+    frame = requestAnimationFrame(() => {
+      frame = 0;
+      const r = stage.getBoundingClientRect();
+      setTilt(
+        clamp((e.clientX - (r.left + r.width / 2)) / (window.innerWidth / 2)),
+        clamp((e.clientY - (r.top + r.height / 2)) / (window.innerHeight / 2)),
+      );
+    });
+  });
+  hero.addEventListener('pointerleave', () => setTilt(0, 0));
+}
+
 /* ---------- Orbit: pausa fuera de pantalla o con la pestaña oculta ---------- */
 const orbits = $$('.orbit');
 const orbitVisible = new Map(orbits.map((o) => [o, true]));

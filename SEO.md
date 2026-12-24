@@ -13,7 +13,7 @@ Esta guía explica qué ya está hecho en el sitio y qué pasos te tocan a ti pa
 
 | Elemento | Dónde |
 |---|---|
-| Título y descripción orientados a «desarrollo de software a medida» y «soluciones digitales» | `public/index.html` (`<title>`, `meta description`) |
+| Título y descripción orientados a «software a medida» y «empresa de desarrollo de software», con mención de los proyectos reales | `public/index.html` (`<title>`, `meta description`) |
 | URL canónica absoluta, `hreflang="es"` y `lang="es"` | `public/index.html`, `public/privacidad.html` |
 | Open Graph y Twitter/X card con imagen 1200×630 | `public/assets/img/og-image.png` |
 | Datos estructurados JSON-LD: `Organization` (con servicios y logo), `WebSite`, `WebPage`, `FAQPage` | `<script type="application/ld+json">` en `public/index.html` |
@@ -74,7 +74,7 @@ Requisito del servidor: el sitio debe servirse **solo por HTTPS** y con un únic
 Una sola página compite mal por muchas búsquedas distintas. Lo que más ayuda, en orden:
 
 1. **Una página por servicio** (p. ej. `/desarrollo-software-a-medida`, `/integraciones-api`, `/automatizacion-de-procesos`, `/mvp`), cada una con su problema, enfoque, proceso, preguntas propias y llamada a contacto. Añádelas al `sitemap.xml`.
-2. **Casos reales** cuando tengas clientes que lo autoricen: reto, solución, tecnologías y resultado medible. Los casos actuales son ilustrativos y están marcados como tales; no los presentes como reales.
+2. **Una página por proyecto real**. La portada ya muestra cuatro plataformas reales (SavioBocatto, Green Vibe, Lita Boutique y Simba) con capturas y enlace. El siguiente paso es una página propia por proyecto con reto, solución y, si el cliente lo autoriza, un resultado medible o un testimonio. No publiques cifras ni opiniones que no puedas respaldar.
 3. **Blog o guías prácticas** que respondan dudas de tus clientes potenciales: «¿Cuánto cuesta desarrollar un software a medida?», «MVP: qué incluir y qué dejar fuera», «Cómo integrar tu tienda en línea con tu inventario», «Hojas de cálculo vs. sistema a medida». Mejor 1 artículo útil al mes que muchos superficiales.
 4. **Página «Nosotros» ampliada** con las personas del equipo y su experiencia real (refuerza la confianza y la señal E-E-A-T).
 
